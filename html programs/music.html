@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><b>Mood Music App</b></title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            padding: 50px;
+        }
+
+        .happy { background-color: #ffe066; }
+        .sad { background-color: #74c0fc; }
+        .angry { background-color: #ff6b6b; }
+        .love { background-color: red;}
+        .emotional{ background-color: forestgreen;}
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .songs {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body class="{{ mood }}">
+
+    <h1>🎧 Mood-Based Music App</h1>
+
+    <form method="POST">
+        <button name="mood" value="happy">😊 Happy</button>
+        <button name="mood" value="sad">😢 Sad</button>
+        <button name="mood" value="love">😡 Angry</button>
+        <button name="mood" value="emotional">❤️love</button>
+
+    </form>
+
+
+    {% if songs %}
+        <div class="songs">
+            <h2>Recommended Songs:</h2>
+            <ul>
+                {% for song in songs %}
+                    <li>
+                      {{ song.name }}
+                     <a href="{{ song.link }}" target="_blank">▶️ Play</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+</body>
+</html>
